@@ -1,0 +1,229 @@
+SQL Basic Code
+
+CREATE TABLE employees(
+	employee_id SERIAL PRIMARY KEY,
+	name varchar(100) NOT NULL,
+	Position varchar(50),
+	Department varchar(50),
+	Hire_Date DATE,
+	Salary NUMERIC(10,2));
+
+INSERT INTO employees(name,position,department,hire_date,Salary)
+	VALUES('Ajit Sharma','Data Analyst','Data Science','202-05-15',65000.00),	
+		('Suryakant Jagdale','Data Analyst','Data Science','202-09-15',95000.00),
+		('Pankaj Tripathi','Data Analyst','Data Science','202-10-10',75000.00);		
+
+SELECT * FROM employees;		
+
+DELETE FROM employees
+WHERE employee_id = 3
+
+
+ALTER Table employees
+DROP COLUMN Salary;
+
+
+ALTER TABLE employees
+ADD Salary Numeric;
+
+
+CREATE TABLE students(ID SERIAL PRIMARY KEY,
+Name varchar(100) NOT NULL,
+Age INT,
+Email varchar(50),
+Phone varchar(10));
+
+INSERT INTO students(Name,Age,Email,Phone)
+VALUES('Suryakant',37,'Jagdalesurya@gmail.com',9137021873),
+('Ravikant',35,'Ravijagdale@gmail.com',9773698300),
+('Poonam',32,'Poonam@gmail.com',9138245254),
+('Maya',55,'Maya@gmail.com',9125545656),
+('Chandrakant',62,'chandrakant@gmail.com',9255556541);
+
+SELECT * FROM Student_Details;	
+
+ALTER TABLE students
+RENAME COLUMN name to First_Name;
+
+ALTER TABLE students
+RENAME to Student_Details
+
+ALTER Table Student_Details
+ADD Makrs INT;
+
+ALTER Table Student_Details
+DROP COLUMN Makrs;
+SELECT * FROM Student_Details;	
+
+
+
+CREATE TABLE products(
+	product_id SERIAL PRIMARY KEY,
+	name VARCHAR(50),
+	description TEXT);
+
+CREATE TABLE events(
+	event_id SERIAL PRIMARY KEY,
+	event_name VARCHAR(50),
+	event_date TIMESTAMP,
+	duration INTERVAL);	
+
+SELECT * FROM Student_Details;	
+
+SELECT first_name,email,age from Student_Details;
+
+--Update Table Name
+
+Update Student_Details
+SET age = 35
+WHERE first_name = 'Suryakant'
+
+--3
+UPDATE Student_Details
+SET first_name = 'Swati'
+WHERE age  = 32
+
+--4
+INSERT INTO Student_Details(first_name,age,email,phone)
+VALUES('Poonam',31,'Poonam@gmail.com',9812565854)
+
+--5
+UPDATE Student_Details
+SET age = age+1
+WHERE email like '%@gmail.com';
+
+--6
+UPDATE Student_Details
+SET age = 37,email ='Jagdalesurya@gmail.com'
+WHERE first_name = 'Suryakant'
+
+SELECT * FROM Student_Details;	
+
+DROP TABLE IF EXISTS market_customers;
+
+CREATE TABLE market_customers(
+	customer_id INT PRIMARY KEY,
+	first_name VARCHAR(30)NOT NULL,
+	last_name VARCHAR(30)NOT NULL,
+	customer_address VARCHAR(30),
+	customer_city VARCHAR(30),
+	customer_state_province VARCHAR(30),
+	customer_postal_code VARCHAR(30),
+	customer_country VARCHAR(30),
+	marital_status VARCHAR(30),
+	yearly_income VARCHAR(30),
+	gender VARCHAR(30),
+	total_children INT,
+	num_children_at_home INT,
+	education VARCHAR(30),
+	member_card VARCHAR(30),
+	occupation VARCHAR(30),
+	homeowner VARCHAR(30),
+	email VARCHAR(50)
+);
+SELECT * FROM market_customers;	
+
+COPY 
+market_customers(customer_id,first_name,last_name,customer_address,customer_city,customer_state_province,customer_postal_code,customer_country,marital_status,yearly_income,gender,total_children,num_children_at_home,education,member_card,occupation,homeowner,email)
+FROM 'D:\SQL\Market_Customers.csv'
+DELIMITER ','
+CSV HEADER;
+
+--Assignment - 1 
+--1] Retrieve all first_name & last_name & customer_city
+SELECT first_name,last_name,customer_city From Market_customers; 
+
+--2] Delete all the customer who are having total_children = 3
+
+Delete from Market_customers
+WHERE total_children = 3
+
+--3] Add new column to the table as Salary
+ALTER TABLE Market_customers
+ADD Salary DECIMAL(10,2)
+
+--4] Rename the column{education} to {Qualification}
+ALTER TABLE Market_customers
+RENAME COLUMN education to Qualification
+SELECT * FROM market_customers;	
+
+--5] Retrieve the name of customers who "birthdate" who is born after 1 January 1980
+SELECT first_name,last_name,birthdate FROM Market_customers
+WHERE birthdate > '1980-01-01'
+
+--6] Change the data type of the salary column to INTEGER
+ALTER TABLE market_customers 
+ALTER COLUMN salary TYPE INTEGER;
+
+
+
+
+--Select commands
+
+3)--count how many customers hve more than 2 children
+SELECT first_name, last_name,count(*) FROM market_customers
+WHERE total_children >2
+GROUP BY first_name,last_name;
+
+
+SELECT * FROM users;
+
+CREATE TABLE TABLEA
+(PK INT NOT NULL,
+Data VARCHAR(20)
+);
+CREATE TABLE TABLEB
+(PK INT NOT NULL,
+Data VARCHAR(20)
+);
+INSERT INTO TABLEA(PK,Data)
+Values
+(6,'FOX'),
+(8,'COP'),
+(10,'TAXI'),
+(11,'DELL');
+
+
+INSERT INTO TABLEB(PK,Data)
+Values
+(5,'TROT'),
+(7,'CAR'),
+(9,'CAB'),
+(12,'APPLE');
+
+SELECT * FROM TABLEA
+SELECT * FROM TABLEB
+
+SELECT * FROM TABLEA INNER JOIN TABLEB ON 
+TABLEA.PK = TABLEB.PK
+--OR
+SELECT * FROM TABLEA,TABLEB WHERE TABLEA.PK = TABLEB.PK
+
+--LEFT OUTER JOIN
+SELECT * FROM TABLEA LEFT OUTER JOIN TABLEB
+ON TABLEA.PK = TABLEB.PK
+
+--RIGHT OUTER JOIN
+SELECT * FROM TABLEA RIGHT OUTER JOIN TABLEB
+ON TABLEA.PK = TABLEB.PK
+
+--FUL OUTER JOIN
+SELECT * FROM TABLEA FULL OUTER JOIN TABLEB
+ON TABLEA.PK = TABLEB.PK
+
+--LEFT JOIN EXCLUDING INNER JOIN
+SELECT * FROM TABLEA LEFT JOIN
+TABLEB ON TABLEA.PK = TABLEB.PK
+WHERE TABLEB.PK IS NULL
+
+--RIGHT JOIN EXCLUDING INNER JOIN
+SELECT * FROM TABLEA RIGHT JOIN
+TABLEB ON TABLEA.PK = TABLEB.PK
+WHERE TABLEA.PK IS NULL
+
+--FULL OUTER EXCLUDING INNER JOIN
+SELECT * FROM TABLEA FULL OUTER JOIN
+TABLEB ON TABLEA.PK = TABLEB.PK
+WHERE TABLEA.PK IS NULL OR TABLEB.PK IS NULL
+
+
